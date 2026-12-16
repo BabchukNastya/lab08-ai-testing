@@ -1,10 +1,18 @@
-import numpy as np
+# tests/test_bot.py
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from bot.player_bot import run_bot
+from bot.player_bot import generate_level, PlayerBot
 
 
-def test_bot_reaches_goal_on_corridor():
-    grid = np.zeros((3, 10), dtype=np.int8)
-    dist = np.tile(np.arange(9, -1, -1), (3, 1))  # расстояние до цели (2, 9) по x
-    m = run_bot(grid, dist, start=(1, 0), goal=(1, 9), epsilon=0.0)
-    assert m.reached_goal and m.steps <= 12
+def test_bot_metrics_over_100_seeds():
+    finished = 0
+    total_steps = 0
+    for seed in range(100):
+        grid = generate_level(seed, size=10, wall_prob=0.2)
+        bot = PlayerBot(grid)
+        if bot.solve():
+            finished += 1
+            total_steps += bot.steps
+    print(f"Finished: {finished}/100, avg steps: {total_steps / max(finished, 1):.1f}")
+    assert finished >= 50

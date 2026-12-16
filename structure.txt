@@ -1,0 +1,57 @@
+Структура папок тома Windows
+Серийный номер тома: F0F6-19C8
+C:.
+|   .gitattributes
+|   .gitignore
+|   .pre-commit-config.yaml
+|   Makefile
+|   pyproject.toml
+|   README.md
+|   requirements.txt
+|   structure.txt
+|   
++---.github
+|   |   pull_request_template.md
+|   |   
+|   \---workflows
+|           ci.yml
+|           
++---docs
+|   |   bugs.md
+|   |   report.md
+|   |   
+|   \---img
+|           .gitkeep
+|           
++---results
+|       .gitkeep
+|       
++---src
+|   +---aiunder
+|   |       __init__.py
+|   |       
+|   \---bot
+|           player_bot.py
+|           __init__.py
+|           
++---tests
+|   |   conftest.py
+|   |   test_bot.py
+|   |   test_performance.py
+|   |   test_solvability.py
+|   |   
+|   \---unit
+|           test_fsm_example.py
+|           
+\---unity
+    |   README.md
+    |   
+    +---starter
+    |   \---_Project
+    |       \---Tests
+    |           \---PlayMode
+    |                   PlayerBotTest.cs
+    |                   
+    \---UnityProject
+            .gitkeep
+            
